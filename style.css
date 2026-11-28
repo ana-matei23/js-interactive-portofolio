@@ -39,12 +39,13 @@ body {
 
 /* Header & Navigation */
 header {
-  background-color: var(--surface-color);
-  border-bottom: 1px solid var(--border-color);
+  background-color: var(--text-color);
+  color: #ffffff;
   padding: 1rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
 }
 
 header h1 {
@@ -58,8 +59,8 @@ nav {
 
 .nav-btn {
   background: transparent;
-  border: 1px solid var(--border-color);
-  color: var(--text-color);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
   padding: 0.5rem 1rem;
   border-radius: var(--radius);
   font-size: 0.95rem;
@@ -71,8 +72,8 @@ nav {
 }
 
 .nav-btn:hover {
-  border-color: var(--accent-color);
-  color: var(--accent-color);
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
 }
 
 .nav-btn.active {
@@ -89,17 +90,24 @@ main {
   flex: 1;
 }
 
+/* Section headings in their own card-like badge */
 h2 {
+  display: inline-block;
   font-size: 1.4rem;
   margin-bottom: 1.25rem;
+  background-color: var(--surface-color);
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-color);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
 }
 
 /* Footer */
 footer {
-  background-color: var(--surface-color);
-  border-top: 1px solid var(--border-color);
+  background-color: var(--text-color);
+  color: #cbd5e1;
   padding: 1.5rem 2rem;
-  color: var(--muted-text);
   font-size: 0.9rem;
 }
 
@@ -115,12 +123,13 @@ footer {
 }
 
 footer strong {
-  color: var(--text-color);
+  color: #ffffff;
 }
 
 footer address {
   font-style: normal;
   font-size: 0.85rem;
+  color: #94a3b8;
 }
 
 /* Projects controls (Search, Filter, Sort) */
