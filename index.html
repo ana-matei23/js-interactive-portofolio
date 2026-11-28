@@ -18,7 +18,32 @@
     <main>
       <section id="projects-section">
         <h2>My GitHub Projects</h2>
-        <!-- filtre si carduri -->
+        <!-- Search, filter, and sort controls -->
+        <div class="controls">
+          <!-- Live search by project name -->
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search projects..."
+          />
+
+          <!-- Language filter (options populated dynamically from API) -->
+          <select id="language-filter">
+            <option value="all">All Languages</option>
+          </select>
+
+          <!-- Sort projects by creation date -->
+          <select id="sort-select">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </div>
+
+        <!-- Error message container (hidden by default) -->
+        <p id="projects-error" class="error-message hidden"></p>
+
+        <!-- Container for dynamically generated project cards -->
+        <div id="projects-container" class="cards-grid"></div>
       </section>
 
       <section id="studies-section" class="hidden">
