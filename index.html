@@ -1,19 +1,30 @@
+<!-- the html file respects the "separtion of concerns" principle: no CSS and no "onclick"-->
+<!-- id in HTML => # in CSS; class in HTML => . in CSS-->
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Projects | Interactive Portfolio</title>
+    <!-- for bootstrap icons-->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
     <link rel="stylesheet" href="style.css" />
+    <!-- Deferred scripts load in parallel with HTML and run in order after the DOM is ready -->
+    <script src="nav.js" defer></script>
+    <script src="projects.js" defer></script>
+    <script src="studies.js" defer></script>
   </head>
   <body>
     <header>
       <h1>My Portfolio</h1>
+      <!-- SPA (Single page application) navigation: uses buttons instead of links (<a href="...">)
+        since sections switch via JS without page reload -->
       <nav>
+        <!-- 'active' highlights the button visually; aria-current marks the current section for
+         screen readers -->
         <button id="nav-projects" class="nav-btn active" aria-current="page">
           Projects
         </button>
@@ -24,9 +35,12 @@
     <main>
       <section id="projects-section">
         <h2>
+          <!-- the icon is hidden for screen readers because it only has a visual role -->
           <i class="bi bi-github" aria-hidden="true"></i> My GitHub Projects
         </h2>
-        <!-- Search, filter, and sort controls -->
+
+        <!-- Project controls: live search, language filter, and date sorting 
+         (aria-label replaces visible labels for screen readers) -->
         <div class="controls">
           <!-- Live search by project name -->
           <input
@@ -36,7 +50,8 @@
             aria-label="Search projects by name"
           />
 
-          <!-- Language filter (options populated dynamically from API) -->
+          <!-- Language filter (starts with default option; remaining languages are
+           populated dynamically from GitHub API) -->
           <select
             id="language-filter"
             aria-label="Filter by programming language"
@@ -44,26 +59,31 @@
             <option value="all">All Languages</option>
           </select>
 
-          <!-- Sort projects by creation date -->
+          <!-- Sort projects by creation date (newest / oldest) -->
           <select id="sort-select" aria-label="Sort projects by date">
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>
           </select>
         </div>
 
-        <!-- Error message container (hidden by default) -->
+        <!-- Error message container: hidden by default; projects.js reveals it to show API errors
+        directly in the UI -->
         <p id="projects-error" class="error-message hidden"></p>
 
-        <!-- Container for dynamically generated project cards -->
+        <!-- Empty CSS Grid container where GitHub project cards are dynamically injected by
+         projects.js -->
         <div id="projects-container" class="cards-grid"></div>
       </section>
 
+      <!-- The studies section is hidden until the user taps on the Studies & Experinece button-->
       <section id="studies-section" class="hidden">
         <h2>
           <i class="bi bi-mortarboard-fill" aria-hidden="true"></i> Studies &
           Experience
         </h2>
-        <!-- Form to add new study/experience entries -->
+
+        <!-- Form for adding study/experience entries: labels link to input IDs for click focus,
+        'name' identifies fields, and 'required' enables native HTML5 validation before submit -->
         <form id="studies-form" class="studies-form">
           <label for="study-institution">Institution:</label>
           <input
@@ -95,10 +115,12 @@
           <button type="submit">Add Study</button>
         </form>
 
-        <!-- Container for study cards loaded from localStorage -->
+        <!-- Container for study cards loaded dynamically from localStorage -->
         <div id="studies-list" class="cards-grid"></div>
       </section>
     </main>
+
+    <!-- back to top button is initially hidden and revealed upon scrolling using JS-->
     <button
       id="back-to-top"
       class="back-to-top hidden"
@@ -107,6 +129,11 @@
     >
       &uarr; Back to Top
     </button>
+
+    <!-- the year is calculated using JS, but it also has 2026 as a reserve value in case
+    JS fails (progressive enhancement)-->
+    <!-- span is used to isolate parts of the text so that they can be modified via CSS and/or
+    JavaScript-->
     <footer>
       <div class="footer-content">
         <p>
@@ -120,8 +147,5 @@
         </address>
       </div>
     </footer>
-    <script src="nav.js"></script>
-    <script src="projects.js"></script>
-    <script src="studies.js"></script>
   </body>
 </html>
