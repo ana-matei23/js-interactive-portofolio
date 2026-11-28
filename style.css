@@ -1,0 +1,4 @@
+/* Utility class to hide inactive sections and error messages */
+.hidden {
+  display: none;
+}
