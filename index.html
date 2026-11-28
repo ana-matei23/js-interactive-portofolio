@@ -25,15 +25,16 @@
             type="text"
             id="search-input"
             placeholder="Search projects..."
+            aria-label="Search projects by name"
           />
 
           <!-- Language filter (options populated dynamically from API) -->
-          <select id="language-filter">
+          <select id="language-filter" aria-label="Filter by programming language">
             <option value="all">All Languages</option>
           </select>
 
           <!-- Sort projects by creation date -->
-          <select id="sort-select">
+          <select id="sort-select" aria-label="Sort projects by date">
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>
           </select>
