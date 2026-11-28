@@ -48,7 +48,37 @@
 
       <section id="studies-section" class="hidden">
         <h2>Studies & Experience</h2>
-        <!-- formular si lista -->
+        <!-- Form to add new study/experience entries -->
+        <form id="studies-form" class="studies-form">
+          <label for="study-institution">Institution:</label>
+          <input
+            type="text"
+            id="study-institution"
+            placeholder="e.g., POLITEHNICA Bucharest"
+            required
+          />
+
+          <label for="study-period">Period:</label>
+          <input
+            type="text"
+            id="study-period"
+            placeholder="e.g., 2025 - 2029"
+            required
+          />
+
+          <label for="study-description">Description:</label>
+          <textarea
+            id="study-description"
+            rows="3"
+            placeholder="Short description..."
+            required
+          ></textarea>
+
+          <button type="submit">Add Study</button>
+        </form>
+
+        <!-- Container for study cards loaded from localStorage -->
+        <div id="studies-list" class="cards-grid"></div>
       </section>
     </main>
 
