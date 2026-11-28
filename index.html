@@ -3,19 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Interactive Portfolio</title>
+    <title>Projects | Interactive Portfolio</title>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
-    <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header>
       <h1>My Portfolio</h1>
       <nav>
-        <button id="nav-projects" class="nav-btn active">Projects</button>
+        <button id="nav-projects" class="nav-btn active" aria-current="page">
+          Projects
+        </button>
         <button id="nav-studies" class="nav-btn">Studies & Experience</button>
       </nav>
     </header>
@@ -68,6 +69,7 @@
           <input
             type="text"
             id="study-institution"
+            name="institution"
             placeholder="e.g., POLITEHNICA Bucharest"
             required
           />
@@ -76,6 +78,7 @@
           <input
             type="text"
             id="study-period"
+            name="period"
             placeholder="e.g., 2025 - 2029"
             required
           />
@@ -83,6 +86,7 @@
           <label for="study-description">Description:</label>
           <textarea
             id="study-description"
+            name="description"
             rows="3"
             placeholder="Short description..."
             required
@@ -108,7 +112,7 @@
         <p>
           &copy; <span id="current-year">2026</span> Interactive Portfolio —
           Built by
-          <strong>Ion Alexia, Hrum Irina &amp; Matei Ana</strong>
+          <span class="authors">Ion Alexia, Hrum Irina &amp; Matei Ana</span>
         </p>
         <address>
           POLITEHNICA Bucharest &bull; Faculty of Automatic Control and Computer
