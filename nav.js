@@ -1,32 +1,49 @@
-// Select navigation buttons
+// Select navigation buttons and sections
 const projectsBtn = document.getElementById("nav-projects");
 const studiesBtn = document.getElementById("nav-studies");
-
-// Select page sections
 const projectsSection = document.getElementById("projects-section");
 const studiesSection = document.getElementById("studies-section");
+const backToTopBtn = document.getElementById("back-to-top");
 
-// Switch to the Projects section
+// Switch between Projects and Studies sections
+function showSection(sectionName) {
+  if (sectionName === "projects") {
+    projectsSection.classList.remove("hidden");
+    studiesSection.classList.add("hidden");
+
+    projectsBtn.classList.add("active");
+    studiesBtn.classList.remove("active");
+
+    projectsBtn.setAttribute("aria-current", "page");
+    studiesBtn.removeAttribute("aria-current");
+
+    document.title = "Projects | Interactive Portfolio";
+  } else {
+    studiesSection.classList.remove("hidden");
+    projectsSection.classList.add("hidden");
+
+    studiesBtn.classList.add("active");
+    projectsBtn.classList.remove("active");
+
+    studiesBtn.setAttribute("aria-current", "page");
+    projectsBtn.removeAttribute("aria-current");
+
+    document.title = "Studies & Experience | Interactive Portfolio";
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Navigation click events
 projectsBtn.addEventListener("click", () => {
-  projectsSection.classList.remove("hidden");
-  studiesSection.classList.add("hidden");
-
-  projectsBtn.classList.add("active");
-  studiesBtn.classList.remove("active");
+  showSection("projects");
 });
 
-// Switch to the Studies & Experience section
 studiesBtn.addEventListener("click", () => {
-  studiesSection.classList.remove("hidden");
-  projectsSection.classList.add("hidden");
-
-  studiesBtn.classList.add("active");
-  projectsBtn.classList.remove("active");
+  showSection("studies");
 });
 
 // Back to Top button logic
-const backToTopBtn = document.getElementById("back-to-top");
-
 window.addEventListener("scroll", () => {
   if (window.scrollY > window.innerHeight * 0.1) {
     backToTopBtn.classList.remove("hidden");
@@ -38,3 +55,9 @@ window.addEventListener("scroll", () => {
 backToTopBtn.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
+
+// Set current year dynamically in the footer
+const yearSpan = document.getElementById("current-year");
+if (yearSpan) {
+  yearSpan.textContent = new Date().getFullYear();
+}
