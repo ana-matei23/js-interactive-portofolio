@@ -217,7 +217,9 @@ footer {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .card:hover {
@@ -257,12 +259,50 @@ footer {
   border-radius: var(--radius);
   font-size: 0.85rem;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .delete-btn:hover {
   background-color: var(--danger-color);
   color: #ffffff;
+}
+
+/* Responsive adjustments for mobile screens */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  main {
+    margin: 1.25rem auto;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .controls input,
+  .controls select {
+    width: 100%;
+  }
+
+  .studies-form button[type="submit"] {
+    width: 100%;
+  }
 }
 
 /* Utility class to hide inactive sections and error messages */
