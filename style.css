@@ -202,6 +202,69 @@ footer {
   transform: scale(0.98);
 }
 
+/* Responsive Cards Grid (CSS Grid) */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  color: var(--text-color);
+}
+
+.card p {
+  font-size: 0.92rem;
+  color: var(--muted-text);
+}
+
+.card a {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: auto;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
+/* Delete button inside study cards */
+.delete-btn {
+  align-self: flex-start;
+  margin-top: auto;
+  background-color: transparent;
+  color: var(--danger-color);
+  border: 1px solid var(--danger-color);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.delete-btn:hover {
+  background-color: var(--danger-color);
+  color: #ffffff;
+}
+
 /* Utility class to hide inactive sections and error messages */
 .hidden {
   display: none;
