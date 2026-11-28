@@ -24,6 +24,12 @@ body {
     -apple-system,
     sans-serif;
   background-color: var(--bg-color);
+  background-image:
+    linear-gradient(rgba(248, 250, 252, 0.85), rgba(248, 250, 252, 0.85)),
+    url("images/coding-background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   color: var(--text-color);
   line-height: 1.5;
   min-height: 100vh;
