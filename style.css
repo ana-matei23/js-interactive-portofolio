@@ -1,11 +1,16 @@
+/* 1rem = root font size (usually 16px) => scales better than px for accessibility */
+
 /* Color palette (60-30-10 rule) and spacing variables */
 :root {
+  /* Global theme variables in :root keep colors consistent (repetition principle) and updatable
+  in one place */
   --bg-color: #f8fafc; /* 60% - Light neutral background */
   --surface-color: #ffffff; /* 30% - Cards, header, form surface */
   --text-color: #1e293b; /* 30% - Dark slate text for high contrast */
   --muted-text: #64748b; /* Secondary text */
   --border-color: #e2e8f0;
-  --accent-color: #be185d; /* 10% - Berry pink accent (WCAG AA ~6:1 contrast) */
+  --accent-color: #be185d; /* 10% - Berry pink accent; High-contrast palette meeting WCAG AA
+                             readability guidelines */
   --accent-hover: #9d174d;
   --danger-color: #dc2626;
   --radius: 8px;
@@ -13,6 +18,7 @@
 
 /* Base reset */
 * {
+  /*padding & border included in height/width*/
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -24,6 +30,8 @@ body {
     -apple-system,
     sans-serif;
   background-color: var(--bg-color);
+  /* Semi-transparent white gradient overlay keeps text readable over the background image;
+  background stays fixed on scroll */
   background-image:
     linear-gradient(rgba(248, 250, 252, 0.85), rgba(248, 250, 252, 0.85)),
     url("images/coding-background.jpg");
@@ -31,26 +39,36 @@ body {
   background-position: center;
   background-attachment: fixed;
   color: var(--text-color);
+  /* Comfortable line spacing (leading) for body text */
   line-height: 1.5;
-  min-height: 100vh;
+  /* + flex: 1 applied on main forces the <main> to occupy the entire space => the footer stays
+  glued to the bottom of the screen, even when there are no cards*/
+  min-height: 100vh; /* vh = viewport height => 100vh = 100% of the height of the window*/
   display: flex;
   flex-direction: column;
 }
 
 /* Header & Navigation */
 header {
+  /* position: sticky + top: 0 => header stays pinned at the top while scrolling*/
   position: sticky;
   top: 0;
+  /*z-index: 100 => keeps it layered ABOVE cards and the back-to-top button (z-index: 90)*/
   z-index: 100;
   background-color: var(--text-color);
   color: #ffffff;
+  /* padding: 1rem 2rem => shorthand: top/bottom = 1rem, left/right = 2rem */
   padding: 1rem 2rem;
+  /*display: flex + justify-content: space-between => pushes h1 to the left and nav to the right*/
   display: flex;
   justify-content: space-between;
+  /* align-items: center => aligns them vertically on the same line */
   align-items: center;
+  /* box-shadow: x-offset y-offset blur color (rgba alpha 0.15 = 15% opacity) */
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
 }
 
+/* Descendant selector: targets <h1> INSIDE <header> */
 header h1 {
   font-size: 2rem;
 }
@@ -67,18 +85,23 @@ nav {
   padding: 0.5rem 1rem;
   border-radius: var(--radius);
   font-size: 0.95rem;
+  /* cursor: pointer => shows the clickable hand icon on hover */
   cursor: pointer;
+  /*transition => animates color/border changes smoothly over 0.2s instead of snapping instantly*/
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
     border-color 0.2s ease;
 }
 
+/* :hover => pseudo-class triggered when the mouse is over the element */
 .nav-btn:hover {
   background-color: rgba(255, 255, 255, 0.12);
   border-color: #ffffff;
 }
 
+/* Compound selector: element that has BOTH 'nav-btn' AND 'active' classes */
+/* .nav-btn.active => toggled dynamically by nav.js to highlight the currently open section */
 .nav-btn.active {
   background-color: var(--accent-color);
   border-color: var(--accent-color);
@@ -87,14 +110,20 @@ nav {
 
 /* Main content area */
 main {
+  /* width: 90% + max-width: 1000px => responsive container (shrinks on small screens, caps at 
+  1000px on wide screens) */
   width: 90%;
   max-width: 1000px;
+  /* margin: 2rem auto => 2rem top/bottom, 'auto' left/right centers the container horizontally */
   margin: 2rem auto;
+  /* flex: 1 => works with body's flex column to stretch <main> and keep <footer> at the bottom */
   flex: 1;
 }
 
 /* Section headings in their own card-like badge */
 h2 {
+  /* display: inline-flex => shrinks <h2> badge to fit its content (not full width), while 
+  aligning icon + text */
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -104,10 +133,12 @@ h2 {
   padding: 0.5rem 1.25rem;
   border-radius: var(--radius);
   border: 1px solid var(--border-color);
+  /* border-left => overrides only the left border to create the colored accent bar */
   border-left: 4px solid var(--accent-color);
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
 }
 
+/* h2 i => targets the Bootstrap icon (<i>) inside <h2> */
 h2 i {
   color: var(--accent-color);
 }
@@ -120,6 +151,7 @@ footer {
   font-size: 0.9rem;
 }
 
+/* .footer-content uses the same width/max-width/margin as <main> to keep page layout aligned*/
 .footer-content {
   width: 90%;
   max-width: 1000px;
@@ -137,6 +169,7 @@ footer .authors {
 }
 
 footer address {
+  /* font-style: normal => resets the default italic styling browsers apply to <address> */
   font-style: normal;
   font-size: 0.85rem;
   color: #94a3b8;
@@ -145,11 +178,13 @@ footer address {
 /* Projects controls (Search, Filter, Sort) */
 .controls {
   display: flex;
+  /*flex-wrap: wrap => moves controls onto the next line on narrow screens instead of overflowing*/
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-bottom: 1.5rem;
 }
 
+/* Grouped selectors: apply the same styles to both elements (avoids repetition) */
 .controls input,
 .controls select {
   padding: 0.6rem 0.9rem;
@@ -164,17 +199,22 @@ footer address {
 }
 
 .controls input {
+  /* flex: 1 1 220px => shorthand (grow | shrink | base width): starts at 220px and stretches
+  to fill extra space */
   flex: 1 1 220px;
 }
 
+/* :focus => triggered when the user clicks or tabs into an input/select */
 .controls input:focus,
 .controls select:focus {
+  /* Removes the default browser focus outline and replaces it with a custom accent glow ring */
   outline: none;
   border-color: var(--accent-color);
+  /* 0 0 0 3px => no offset, no blur, 3px solid spread ring */
   box-shadow: 0 0 0 3px rgba(190, 24, 93, 0.15);
 }
 
-/* Error message */
+/* Error message: hidden initially via .hidden; revealed by projects.js if the GitHub API fails */
 .error-message {
   background-color: #fef2f2;
   color: var(--danger-color);
@@ -191,6 +231,8 @@ footer address {
   border-radius: var(--radius);
   padding: 1.5rem;
   margin-bottom: 2rem;
+  /* flex-direction: column => stacks labels, inputs, and submit button vertically with uniform
+  gap */
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -206,6 +248,7 @@ footer address {
   padding: 0.65rem 0.9rem;
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
+  /* font-family: inherit => form fields do NOT inherit body's font by default in browsers */
   font-family: inherit;
   font-size: 0.95rem;
   color: var(--text-color);
@@ -222,7 +265,10 @@ footer address {
   box-shadow: 0 0 0 3px rgba(190, 24, 93, 0.15);
 }
 
+/* Attribute selector: targets only <button> elements with type="submit" inside .studies-form */
 .studies-form button[type="submit"] {
+  /* align-self: flex-start => keeps button at its natural width on the left instead of stretching
+  100% */
   align-self: flex-start;
   margin-top: 0.5rem;
   background-color: var(--accent-color);
@@ -242,6 +288,8 @@ footer address {
   background-color: var(--accent-hover);
 }
 
+/* :active => triggered while the button is being pressed down; scale(0.98) gives a subtle click
+feel */
 .studies-form button[type="submit"]:active {
   transform: scale(0.98);
 }
@@ -249,10 +297,16 @@ footer address {
 /* Responsive Cards Grid (CSS Grid) */
 .cards-grid {
   display: grid;
+  /* Auto-responsive columns (no media query needed):
+     auto-fit => fits as many columns as possible;
+     minmax(260px, 1fr) => each card is at least 260px wide and shares extra space equally
+     (1fr = 1 fraction) */
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.25rem;
 }
 
+/* .card elements are NOT written in index.html; they are generated dynamically by 
+projects.js / studies.js */
 .card {
   background-color: var(--surface-color);
   border: 1px solid var(--border-color);
@@ -266,6 +320,7 @@ footer address {
     box-shadow 0.2s ease;
 }
 
+/* Hover lift effect: moves the card 3px upward and adds a deeper shadow */
 .card:hover {
   transform: translateY(-3px);
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
@@ -283,8 +338,11 @@ footer address {
 
 .card a {
   color: var(--accent-color);
+  /* Removes the default browser underline on links; restored only on :hover */
   text-decoration: none;
   font-weight: 600;
+  /* Flexbox trick: pushes the link to the very bottom of the card so links align across cards of 
+  different text lengths */
   margin-top: auto;
 }
 
@@ -292,9 +350,11 @@ footer address {
   text-decoration: underline;
 }
 
-/* Delete button inside study cards */
+/* Delete button inside study cards: outline ("ghost") style that turns solid red on hover to 
+signal a destructive action */
 .delete-btn {
   align-self: flex-start;
+  /* Pushes the delete button to the bottom of the card (same flexbox trick as .card a) */
   margin-top: auto;
   background-color: transparent;
   color: var(--danger-color);
@@ -313,8 +373,11 @@ footer address {
   color: #ffffff;
 }
 
-/* Back to Top button */
+/* Back to Top button: initially hidden via .hidden; revealed by nav.js when scrolling 
+down > 10% of the viewport */
 .back-to-top {
+  /* position: fixed => stays pinned to the bottom-right corner of the window while scrolling
+     (unlike sticky, which stays in normal document flow until reaching a threshold) */
   position: fixed;
   bottom: 1.5rem;
   right: 1.5rem;
@@ -330,6 +393,7 @@ footer address {
   transition:
     background-color 0.2s ease,
     transform 0.2s ease;
+  /* z-index: 90 => floats above cards, but stays underneath the sticky header (z-index: 100) */
   z-index: 90;
 }
 
@@ -338,9 +402,11 @@ footer address {
   transform: translateY(-2px);
 }
 
-/* Responsive adjustments for mobile screens */
+/* Responsive adjustments for mobile screens (desktop-first approach):
+   rules inside @media apply ONLY when the viewport width is 600px or smaller */
 @media (max-width: 600px) {
   header {
+    /* Stacks the title above the navigation buttons on small screens */
     flex-direction: column;
     gap: 0.75rem;
     padding: 1rem;
@@ -356,6 +422,7 @@ footer address {
   }
 
   .nav-btn {
+    /* flex: 1 => makes both nav buttons share the full row width equally on mobile */
     flex: 1;
     text-align: center;
   }
@@ -365,6 +432,7 @@ footer address {
   }
 
   .controls {
+    /* Stacks search, language filter, and sort dropdown vertically */
     flex-direction: column;
   }
 
@@ -374,11 +442,14 @@ footer address {
   }
 
   .studies-form button[type="submit"] {
+    /* Full-width submit button is easier to tap on mobile screens */
     width: 100%;
   }
 }
 
-/* Utility class to hide inactive sections and error messages */
+/* Utility class to hide inactive sections, error messages, and the back-to-top button.
+   MUST stay at the bottom of style.css: CSS cascades top-to-bottom, so placing display: none last
+   guarantees it overrides earlier display rules (like display: flex) when JS toggles 'hidden' */
 .hidden {
   display: none;
 }
