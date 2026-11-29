@@ -1,27 +1,35 @@
-// Select navigation buttons and sections
+// DOM (Document Object Model) references: grab HTML elements by their 'id' once and store them in
+// 'const' variables (safe because nav.js uses 'defer' in index.html, so HTML is already loaded)
 const projectsBtn = document.getElementById("nav-projects");
 const studiesBtn = document.getElementById("nav-studies");
 const projectsSection = document.getElementById("projects-section");
 const studiesSection = document.getElementById("studies-section");
 const backToTopBtn = document.getElementById("back-to-top");
 
-// Switch between Projects and Studies sections
+// SPA navigation: switches between Projects and Studies sections without reloading the page
 function showSection(sectionName) {
+  // '===' checks strict equality (same value AND same data type)
   if (sectionName === "projects") {
+    // classList.add / remove toggles CSS classes dynamically (no inline styles => separation 
+    // of concerns)
+    // Removing 'hidden' reveals the section; adding 'hidden' sets display: none from style.css
     projectsSection.classList.remove("hidden");
     studiesSection.classList.add("hidden");
 
+    // Update visual highlight (.nav-btn.active in CSS) and notify screen readers (aria-current)
     projectsBtn.classList.add("active");
     studiesBtn.classList.remove("active");
 
     projectsBtn.setAttribute("aria-current", "page");
     studiesBtn.removeAttribute("aria-current");
 
+    // Update the browser tab title to match the visible section
     document.title = "Projects | Interactive Portfolio";
   } else {
     studiesSection.classList.remove("hidden");
     projectsSection.classList.add("hidden");
 
+    // Update visual highlight and notify screen readers of the active section
     studiesBtn.classList.add("active");
     projectsBtn.classList.remove("active");
 
@@ -31,10 +39,12 @@ function showSection(sectionName) {
     document.title = "Studies & Experience | Interactive Portfolio";
   }
 
+  // Smoothly scroll back to the top of the page whenever the user switches sections
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// Navigation click events
+// Navigation click events: addEventListener attaches behavior in JS instead of inline 'onclick' in HTML;
+// '() => { ... }' is an arrow function (callback) that runs only when the button is clicked
 projectsBtn.addEventListener("click", () => {
   showSection("projects");
 });
@@ -43,8 +53,10 @@ studiesBtn.addEventListener("click", () => {
   showSection("studies");
 });
 
-// Back to Top button logic
+// Back to Top button logic: runs every time the user scrolls the window
 window.addEventListener("scroll", () => {
+  // window.scrollY = pixels scrolled vertically; window.innerHeight = visible window height
+  // Show the button once the user scrolls down past 10% (0.1) of the screen height
   if (window.scrollY > window.innerHeight * 0.1) {
     backToTopBtn.classList.remove("hidden");
   } else {
@@ -52,12 +64,15 @@ window.addEventListener("scroll", () => {
   }
 });
 
+// Clicking Back to Top scrolls smoothly to the top of the document (y = 0)
 backToTopBtn.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-// Set current year dynamically in the footer
+// Set current year dynamically in the footer (replaces the "2026" fallback from index.html)
 const yearSpan = document.getElementById("current-year");
+// Defensive check: prevents an error if #current-year does not exist in HTML
 if (yearSpan) {
+  // new Date().getFullYear() reads the current 4-digit year; textContent safely updates only the text
   yearSpan.textContent = new Date().getFullYear();
 }
