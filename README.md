@@ -1,0 +1,111 @@
+# Interactive Portfolio (SPA)
+
+An interactive **Single-Page Application (SPA)** portfolio built with **HTML5**, **CSS3**, and **Vanilla JavaScript (ES6+)**. This documentation covers the core application shell, semantic markup, visual design system, responsive layout, and client-side navigation.
+
+## Overview & Key Features
+
+* **Single-Page Navigation:** Seamless client-side switching between the *Projects* and *Studies & Experience* sections without reloading the page, including dynamic browser tab titles and automatic smooth scrolling to the top.
+* **Prepared UI Scaffolding:** Complete semantic markup for project filtering controls, an error feedback container, a validated studies submission form, and shared responsive card grids ready for dynamic content injection.
+* **Responsive & Accessible Interface:** Built with a sticky navigation bar, a sticky footer layout, a scroll-triggered *Back to Top* button, visible keyboard focus states, and screen-reader support.
+* **Dynamic Footer Enhancement:** Automatically updates the copyright year via JavaScript while preserving a static HTML fallback.
+
+## Tech Stack
+
+* **Structure:** Semantic HTML5
+* **Styling:** CSS3 (Custom Properties, Flexbox, CSS Grid, Media Queries)
+* **Logic:** Modern Vanilla JavaScript (ES6+, DOM API)
+* **Icons:** [Bootstrap Icons](https://icons.getbootstrap.com/) (loaded via CDN)
+
+## Project Structure & File Breakdown
+
+    .
+    ├── index.html                  # Semantic HTML structure & SPA layout
+    ├── style.css                   # Theme tokens, layout, responsive rules & accessibility styles
+    ├── nav.js                      # SPA navigation, Back-to-Top button & dynamic footer year
+    ├── images/
+    │   └── coding-background.jpg   # Background image used with a readability overlay
+    └── README.md                   # Project documentation
+
+### 1. `index.html`
+
+Defines the semantic skeleton of the entire application without any inline CSS or inline JavaScript:
+
+* **`<head>`:** Configures document metadata, responsive viewport settings, Bootstrap Icons, `style.css`, and deferred external script loading (`defer`) so scripts download in parallel with HTML parsing and run in order once the DOM is ready.
+* **`<header>`:** Displays the portfolio heading and a `<nav>` bar with `<button>` controls (`#nav-projects`, `#nav-studies`) for switching between SPA views.
+* **`<main>`:** Organizes the two primary views:
+  * **`#projects-section`:** Contains the `.controls` bar (search input, language selector, and date sort selector), an initially hidden `#projects-error` container, and an empty `#projects-container` CSS Grid container prepared for dynamic cards.
+  * **`#studies-section`:** Initially hidden via `.hidden`; contains `#studies-form` (Institution, Period, and Description fields with linked `<label>` elements and native `required` validation) and an empty `#studies-list` grid container.
+* **Floating Utility & `<footer>`:** Includes the `#back-to-top` button (hidden until the user scrolls down) and a semantic `<footer>` featuring `<address>` and `<span>` hooks for dynamic year updates and styled author names.
+
+### 2. `style.css`
+
+Centralizes the visual identity, layout behavior, and responsive styling:
+
+* **Theme Variables (`:root`):** Stores color tokens in one place to maintain visual consistency across components and allow single-point theme updates.
+* **Sticky Footer Layout:** Applies a vertical Flexbox column on `body` (`min-height: 100vh`) paired with `flex: 1` on `main`, ensuring the footer remains anchored at the bottom even when page content is short.
+* **Background & Typography Readability:** Places a semi-transparent white gradient overlay over `images/coding-background.jpg` (`background-attachment: fixed`) and sets `line-height: 1.5` for comfortable reading.
+* **Sticky vs. Fixed Positioning:** Uses `position: sticky; top: 0` on `<header>` (keeping it inside the normal document flow while pinning it during scroll) and `position: fixed` on `#back-to-top` (anchoring it to the viewport corner).
+* **Reusable Layout & State Classes:** Combines Flexbox (header, controls, sticky footer) and CSS Grid (`.cards-grid`), along with clean state utility classes (`.active`, `.hidden`).
+
+### 3. `nav.js`
+
+Handles global UI behavior and SPA navigation state:
+
+* **SPA Section Switching (`showSection`):** Toggles the `.hidden` class between `#projects-section` and `#studies-section`, keeps the visual `.active` class and `aria-current="page"` synchronized on the active navigation button, updates `document.title`, and smoothly scrolls back to the top.
+* **Back-to-Top Button:** Listens to window scroll events to show or hide `#back-to-top` dynamically and smoothly returns the user to the top on click.
+* **Dynamic Copyright Year:** Updates `#current-year` in the footer with the current year via `new Date().getFullYear()`.
+
+## Best Practices & Principles Applied
+
+This foundation was designed around core web development principles:
+
+### Separation of Concerns (SoC)
+
+* **Strict Responsibility Split:** HTML manages structure and semantics, CSS manages presentation, and JavaScript manages behavior—with **no inline styles** and **no inline `onclick` handlers**.
+* **Modular Architecture:** Navigation and global UI logic are isolated in `nav.js`, keeping the codebase clean and easy to extend with separate feature scripts.
+
+### Semantic HTML5 & Proper Tag Selection
+
+* **Semantic Landmarks:** Uses `<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`, and `<address>` rather than generic nested `<div>` wrappers.
+* **Buttons vs. Links:** Uses `<button>` elements instead of `<a href="...">` for SPA navigation since switching sections triggers a JavaScript state change without loading a new URL.
+* **`id` vs. `class`:** Reserves unique `id` attributes for JavaScript DOM queries (`getElementById`) and `<label for="...">` associations, while reusable `class` attributes manage CSS styling and UI states.
+* **`<div>` vs. `<span>`:** Uses `<div>` as a block-level layout container and `<span>` as an inline styling/DOM hook (`#current-year`, `.authors`), avoiding misuse of semantic emphasis tags like `<strong>` purely for visual weight.
+
+### Web Accessibility (A11y)
+
+* **Screen-Reader Navigation State:** Synchronizes `aria-current="page"` alongside the visual `.active` class so assistive technologies announce the currently open section.
+* **Accessible Controls:** Provides `aria-label` attributes on form controls without visible labels and on the *Back to Top* button.
+* **Decorative Icons:** Marks Bootstrap Icons with `aria-hidden="true"` so screen readers ignore purely decorative elements.
+* **Accessible Forms:** Explicitly pairs each `<label for="...">` with its matching input `id` for click-to-focus usability and screen-reader clarity.
+* **Contrast & Focus:** Follows WCAG AA contrast guidelines, preserves text legibility over the background image via a translucent overlay, and provides clear `:focus` outlines.
+
+### UI/UX & Modern CSS Practices
+
+* **60-30-10 Color Rule & Repetition:** Structures background, surface, and accent colors through `:root` custom properties to achieve visual balance and consistency across the entire UI.
+* **Flexbox + CSS Grid:** Uses Flexbox for one-dimensional layout alignment and CSS Grid for responsive multi-column card layouts.
+* **Normal Flow Awareness:** Applies `position: sticky` when preserving document flow is important (`<header>`) and `position: fixed` when anchoring directly to the viewport (`#back-to-top`).
+
+### Performance, DOM & Progressive Enhancement
+
+* **Non-Blocking Script Loading (`defer`):** Places `<script>` tags in `<head>` with `defer` so scripts download in parallel without blocking HTML parsing and execute in order after the DOM tree is built.
+* **Native HTML5 Form Validation:** Uses `name` and `required` attributes on form fields so browsers validate missing inputs natively before submission.
+* **Progressive Enhancement:** Ships a static fallback year (`2026`) in the footer HTML that `nav.js` dynamically upgrades when JavaScript is available.
+
+## How to Run Locally
+
+1. **Clone the repository:**
+
+       git clone <repository-url>
+       cd <repository-folder>
+
+2. **Launch the application:**
+   * Open `index.html` directly in your browser, **or**
+   * Use the **Live Server** extension in VS Code (recommended for local development).
+
+## Authors
+
+* **Ion Alexia**
+* **Hrum Irina**
+* **Matei Ana-Cristina**
+
+*POLITEHNICA Bucharest — Faculty of Automatic Control and Computer Science*
