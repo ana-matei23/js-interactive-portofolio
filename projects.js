@@ -59,6 +59,10 @@ function createProjectCard(project) {
 
 function renderProjects(projects) {
   projectsContainer.innerHTML = "";
+    if (projects.length === 0) {
+    projectsContainer.textContent = "No projects found.";
+    return;
+  }
   projects.forEach((project) => {
     projectsContainer.appendChild(createProjectCard(project));
   });
