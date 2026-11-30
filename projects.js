@@ -19,3 +19,47 @@ async function fetchProjects() {
 
   return await response.json();
 }
+function showProjectsError(message) {
+  projectsError.textContent = message;
+  projectsError.classList.remove("hidden");
+}
+
+function hideProjectsError() {
+  projectsError.classList.add("hidden");
+}
+
+async function initProjects() {
+  try {
+    allProjects = await fetchProjects();
+    hideProjectsError();
+    renderProjects(allProjects); // check the data arrives correctly
+  } catch (error) {
+    showProjectsError("Could not load projects. Check the username or try again later.");
+  }
+}
+
+initProjects();
+
+function createProjectCard(project) {
+  const card = document.createElement("article");
+  card.classList.add("card"); // check the card class name in style.css
+
+  const title = document.createElement("h3");
+  title.textContent = project.name;
+
+  const description = document.createElement("p");
+  description.textContent = project.description || "No description provided.";
+
+  const stars = document.createElement("p");
+  stars.textContent = `Stars: ${project.stargazers_count}`;
+
+  card.append(title, description, stars);
+  return card;
+}
+
+function renderProjects(projects) {
+  projectsContainer.innerHTML = "";
+  projects.forEach((project) => {
+    projectsContainer.appendChild(createProjectCard(project));
+  });
+}
