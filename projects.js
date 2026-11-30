@@ -81,3 +81,15 @@ function populateLanguageFilter(projects) {
     languageFilter.appendChild(option);
   });
 }   
+// Keeps only the projects that match BOTH the search text and the selected language
+function filterProjects(projects) {
+  const searchText = searchInput.value.toLowerCase();
+  const selectedLanguage = languageFilter.value;
+
+  return projects.filter((project) => {
+    const matchesName = project.name.toLowerCase().includes(searchText);
+    const matchesLanguage =
+      selectedLanguage === "all" || project.language === selectedLanguage;
+    return matchesName && matchesLanguage;
+  });
+}
