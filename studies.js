@@ -50,6 +50,34 @@ function renderStudyCard(study) {
   studiesList.append(card);
 }
 
+// Handle form submission: prevent reload, save new study, update UI
+studiesForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const institution = institutionInput.value.trim();
+  const period = periodInput.value.trim();
+  const description = descriptionInput.value.trim();
+
+  // Extra check in case user enters only spaces
+  if (!institution || !period || !description) {
+    return;
+  }
+
+  const newStudy = {
+    id: Date.now(),
+    institution,
+    period,
+    description,
+  };
+
+  allStudies.push(newStudy);
+  saveStudies();
+  renderStudyCard(newStudy);
+
+  // Clear form fields after adding
+  studiesForm.reset();
+});
+
 // Initialize section on page load
 loadStudies();
 allStudies.forEach((study) => renderStudyCard(study));
