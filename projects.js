@@ -33,7 +33,7 @@ async function initProjects() {
     allProjects = await fetchProjects();
     hideProjectsError();
     populateLanguageFilter(allProjects);
-    renderProjects(allProjects); 
+    updateProjects();
   } catch (error) {
     showProjectsError("Could not load projects. Check the username or try again later.");
   }
@@ -100,3 +100,13 @@ function sortProjects(projects, order) {
     return order === "newest" ? -difference : difference;
   });
 }
+// Applies filter first, then sort, then redraws the cards
+function updateProjects() {
+  const filtered = filterProjects(allProjects);
+  const sorted = sortProjects(filtered, sortSelect.value);
+  renderProjects(sorted);
+}
+
+searchInput.addEventListener("input", updateProjects);
+languageFilter.addEventListener("change", updateProjects);
+sortSelect.addEventListener("change", updateProjects);
