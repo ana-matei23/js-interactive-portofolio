@@ -93,3 +93,10 @@ function filterProjects(projects) {
     return matchesName && matchesLanguage;
   });
 }
+// Returns a sorted copy so the original array stays untouched
+function sortProjects(projects, order) {
+  return [...projects].sort((a, b) => {
+    const difference = new Date(a.created_at) - new Date(b.created_at);
+    return order === "newest" ? -difference : difference;
+  });
+}
