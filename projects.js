@@ -32,7 +32,8 @@ async function initProjects() {
   try {
     allProjects = await fetchProjects();
     hideProjectsError();
-    renderProjects(allProjects); // check the data arrives correctly
+    populateLanguageFilter(allProjects);
+    renderProjects(allProjects); 
   } catch (error) {
     showProjectsError("Could not load projects. Check the username or try again later.");
   }
@@ -67,3 +68,16 @@ function renderProjects(projects) {
     projectsContainer.appendChild(createProjectCard(project));
   });
 }
+// Builds the language <option> elements from the unique languages in the API data
+function populateLanguageFilter(projects) {
+  const languages = new Set(
+    projects.map((project) => project.language).filter(Boolean)
+  );
+
+  languages.forEach((language) => {
+    const option = document.createElement("option");
+    option.value = language;
+    option.textContent = language;
+    languageFilter.appendChild(option);
+  });
+}   
