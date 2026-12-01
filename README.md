@@ -9,11 +9,13 @@ An interactive **Single-Page Application (SPA)** portfolio built with **HTML5**,
 * **Responsive & Accessible Interface:** Built with a sticky navigation bar, a sticky footer layout, a scroll-triggered *Back to Top* button, visible keyboard focus states, and screen-reader support.
 * **Dynamic Footer Enhancement:** Automatically updates the copyright year via JavaScript while preserving a static HTML fallback.
 
+- **Studies & Experience Mini-CMS:** Allows users to add and delete study or experience entries directly from the UI, with automatic persistence in the browser via `localStorage`.
+
 ## Tech Stack
 
 * **Structure:** Semantic HTML5
 * **Styling:** CSS3 (Custom Properties, Flexbox, CSS Grid, Media Queries)
-* **Logic:** Modern Vanilla JavaScript (ES6+, DOM API)
+- **Logic:** Modern Vanilla JavaScript (ES6+, DOM API, Web Storage API / `localStorage`)
 * **Icons:** [Bootstrap Icons](https://icons.getbootstrap.com/) (loaded via CDN)
 
 ## Project Structure & File Breakdown
@@ -22,6 +24,7 @@ An interactive **Single-Page Application (SPA)** portfolio built with **HTML5**,
     ├── index.html                  # Semantic HTML structure & SPA layout
     ├── style.css                   # Theme tokens, layout, responsive rules & accessibility styles
     ├── nav.js                      # SPA navigation, Back-to-Top button & dynamic footer year
+    ├── studies.js                  # Studies & Experience CRUD logic and localStorage persistence
     ├── images/
     │   └── coding-background.jpg   # Background image used with a readability overlay
     └── README.md                   # Project documentation
@@ -54,6 +57,15 @@ Handles global UI behavior and SPA navigation state:
 * **SPA Section Switching (`showSection`):** Toggles the `.hidden` class between `#projects-section` and `#studies-section`, keeps the visual `.active` class and `aria-current="page"` synchronized on the active navigation button, updates `document.title`, and smoothly scrolls back to the top.
 * **Back-to-Top Button:** Listens to window scroll events to show or hide `#back-to-top` dynamically and smoothly returns the user to the top on click.
 * **Dynamic Copyright Year:** Updates `#current-year` in the footer with the current year via `new Date().getFullYear()`.
+
+### 4. `studies.js`
+
+Manages the *Studies & Experience* mini-CMS, dynamic card rendering, and client-side persistence:
+
+- **Form Handling & Validation:** Intercepts the `#studies-form` `submit` event with `event.preventDefault()` to prevent page reloads, trims whitespace from user inputs, verifies non-empty values, generates a unique `id` via `Date.now()`, appends the new object to the `allStudies` array, and resets the form.
+- **Local Storage Persistence (`saveStudies` / `loadStudies`):** Serializes `allStudies` with `JSON.stringify()` under the `portfolio_studies` key on every change. On page load, retrieves and parses stored data with `JSON.parse()` wrapped in a `try...catch` block to safely fall back to an empty array if stored JSON is corrupted.
+- **Dynamic Card Rendering (`renderStudyCard`):** Builds semantic `<article class="card">` elements using `document.createElement()` and populates all user-supplied fields (`institution`, `period`, `description`) exclusively via `.textContent` to prevent XSS injection.
+- **Item Deletion (Bonus):** Attaches a click listener to each card's `.delete-btn` button that filters the entry out of `allStudies` by its unique `id`, updates `localStorage`, and removes the `<article>` element from the DOM with `card.remove()`.
 
 ## Best Practices & Principles Applied
 
