@@ -46,7 +46,22 @@ function renderStudyCard(study) {
   const description = document.createElement("p");
   description.textContent = study.description;
 
-  card.append(title, period, description);
+  const deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.classList.add("delete-btn");
+    deleteBtn.textContent = "Delete";
+
+    deleteBtn.addEventListener("click", () => {
+      // 1. Remove from the main array
+      allStudies = allStudies.filter((item) => item.id !== study.id);
+      // 2. Update localStorage
+      saveStudies();
+      // 3. Remove from the DOM
+      card.remove();
+    });
+
+    card.append(title, period, description, deleteBtn);
+
   studiesList.append(card);
 }
 
