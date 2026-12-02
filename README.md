@@ -13,7 +13,8 @@ An interactive **Single-Page Application (SPA)** portfolio built with **HTML5**,
 
 * **Structure:** Semantic HTML5
 * **Styling:** CSS3 (Custom Properties, Flexbox, CSS Grid, Media Queries)
-* **Logic:** Modern Vanilla JavaScript (ES6+, DOM API)
+  **Logic:** Modern Vanilla JavaScript (ES6+, DOM API, Fetch API, `async/await`)
+* **Data:** [GitHub REST API](https://docs.github.com/en/rest) (public repositories endpoint)
 * **Icons:** [Bootstrap Icons](https://icons.getbootstrap.com/) (loaded via CDN)
 
 ## Project Structure & File Breakdown
@@ -22,6 +23,7 @@ An interactive **Single-Page Application (SPA)** portfolio built with **HTML5**,
     ├── index.html                  # Semantic HTML structure & SPA layout
     ├── style.css                   # Theme tokens, layout, responsive rules & accessibility styles
     ├── nav.js                      # SPA navigation, Back-to-Top button & dynamic footer year
+    ├── projects.js                 # GitHub API fetching, live search, language filter & sorting
     ├── images/
     │   └── coding-background.jpg   # Background image used with a readability overlay
     └── README.md                   # Project documentation
@@ -55,9 +57,42 @@ Handles global UI behavior and SPA navigation state:
 * **Back-to-Top Button:** Listens to window scroll events to show or hide `#back-to-top` dynamically and smoothly returns the user to the top on click.
 * **Dynamic Copyright Year:** Updates `#current-year` in the footer with the current year via `new Date().getFullYear()`.
 
+
+### 4. `projects.js`
+
+Handles everything related to the *Projects* section: loading the data, rendering it and updating it when the user interacts with the controls:
+
+* **Data Fetching (`fetchProjects`):** Uses `fetch` with `async/await` to request `https://api.github.com/users/{username}/repos`. Since `fetch` does not reject on HTTP errors (like 404), the response is checked with `response.ok` and an error is thrown manually before the body is parsed with `response.json()`.
+* **Error Handling (`initProjects`, `showProjectsError`):** The whole loading process is wrapped in a `try...catch` block. If the user does not exist, the API is down or the network fails, a friendly message is displayed in `#projects-error` directly in the UI instead of only being logged to the console.
+* **Rendering (`createProjectCard`, `renderProjects`):** Each repository becomes an `<article class="card">` built with DOM methods (`createElement`, `textContent`, `append`). Missing descriptions get a fallback text, and an empty result displays a *"No projects found."* message.
+* **Dynamic Language Dropdown (`populateLanguageFilter`):** Extracts the unique programming languages from the API data using a `Set`, ignores repositories without a language (`null`) and generates one `<option>` element for each language.
+* **Combined Filtering (`filterProjects`):** A project is kept only if its name matches the search text (case-insensitive) **and** its language matches the selected one (or *All Languages* is selected).
+* **Sorting (`sortProjects`):** Sorts a **copy** of the filtered array by `created_at` (newest or oldest first), so the original array returned by the API is never modified.
+* **Live Updates (`updateProjects`):** Runs the pipeline *filter → sort → render* every time the user interacts with a control, using `input` for the search field and `change` for both dropdowns.
+
+Data flow:
+
+```
+GitHub API → allProjects (original array, never modified)
+                  │
+                  ▼
+     filterProjects (name AND language)
+                  │
+                  ▼
+     sortProjects (newest / oldest)
+                  │
+                  ▼
+     renderProjects → cards in #projects-container
+```
+
+To display the repositories of another GitHub account, change the `GITHUB_USERNAME` constant at the top of `projects.js`.
+
+> **Note:** The GitHub API is used without authentication, so it is limited to about 60 requests per hour per IP address. If the limit is exceeded, the error message is displayed in the page until the limit resets.
+
 ## Best Practices & Principles Applied
 
 This foundation was designed around core web development principles:
+
 
 ### Separation of Concerns (SoC)
 
