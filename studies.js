@@ -67,6 +67,7 @@ function renderStudyCard(study) {
     deleteBtn.type = "button";
     deleteBtn.classList.add("delete-btn");
     deleteBtn.textContent = "Delete";
+    deleteBtn.setAttribute("aria-label", `Delete ${study.institution}`);
 
     deleteBtn.addEventListener("click", () => {
       // 1. Remove from the main array
