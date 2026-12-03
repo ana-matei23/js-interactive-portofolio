@@ -43,14 +43,15 @@ function showSection(sectionName) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// Navigation click events: addEventListener attaches behavior in JS instead of inline 'onclick' in HTML;
-// '() => { ... }' is an arrow function (callback) that runs only when the button is clicked
+// Navigation click events: clicking a button updates window.location.hash; 
+// changing the hash triggers the 'hashchange' routing mechanism, ensuring the section 
+// persists on page refresh (F5) and supports browser Back/Forward navigation
 projectsBtn.addEventListener("click", () => {
-  showSection("projects");
+  window.location.hash = "projects";
 });
 
 studiesBtn.addEventListener("click", () => {
-  showSection("studies");
+  window.location.hash = "studies";
 });
 
 // Back to Top button logic: runs every time the user scrolls the window
@@ -76,3 +77,19 @@ if (yearSpan) {
   // new Date().getFullYear() reads the current 4-digit year; textContent safely updates only the text
   yearSpan.textContent = new Date().getFullYear();
 }
+
+// Hash-based routing: reads the URL fragment (#) to display the correct section;
+// defaults to 'projects' if no valid hash is provided
+function applyRoute() {
+  if (window.location.hash === "#studies") {
+    showSection("studies");
+  } else {
+    showSection("projects");
+  }
+}
+
+// at page loading (refresh included)
+applyRoute();
+
+// when the user changes the hash or uses back/forward
+window.addEventListener("hashchange", applyRoute);
