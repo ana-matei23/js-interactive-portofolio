@@ -64,6 +64,16 @@
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>
           </select>
+          <!-- Reset all project filters back to default -->
+          <button
+            type="button"
+            id="reset-filters"
+            class="reset-btn"
+            aria-label="Reset all filters"
+          >
+            <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+            Reset
+          </button>
         </div>
 
         <!-- Error message container: hidden by default; projects.js reveals it to show API errors
