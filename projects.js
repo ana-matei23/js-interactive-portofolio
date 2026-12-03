@@ -85,7 +85,7 @@ function createProjectCard(project) {
   const starIcon = document.createElement("i");
   starIcon.classList.add("bi", "bi-star-fill", "star-icon"); //Bootstrap classes + our own class for styling
   starIcon.setAttribute("aria-hidden", "true"); //decorative icon, screen readers ignore it
-  stars.append("Stars ", starIcon, `: ${project.stargazers_count}`);
+  stars.append(starIcon, ` ${project.stargazers_count}`);
 
   //details line: main language and creation date, e.g. "JavaScript • Created: Dec 2026"
   const details = document.createElement("p");
@@ -186,3 +186,14 @@ function updateProjects() {
 searchInput.addEventListener("input", updateProjects);
 languageFilter.addEventListener("change", updateProjects);
 sortSelect.addEventListener("change", updateProjects);
+
+// resets search, language filter, and sort order back to their initial values
+const resetBtn = document.getElementById("reset-filters");
+if (resetBtn) {
+  resetBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    languageFilter.value = "all";
+    sortSelect.value = "newest";
+    updateProjects();
+  });
+}
