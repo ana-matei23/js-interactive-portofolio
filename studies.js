@@ -32,6 +32,23 @@ function loadStudies() {
   }
 }
 
+// Helper function to display or remove the empty state message (without innerHTML to prevent XSS)
+function checkEmptyStudies() {
+  const existingEmptyMsg = studiesList.querySelector(".empty-state");
+
+  if (allStudies.length === 0) {
+    if (!existingEmptyMsg) {
+      const emptyMsg = document.createElement("p");
+      emptyMsg.classList.add("empty-state");
+      emptyMsg.textContent =
+        "No studies or experience added yet. Use the form above to add one.";
+      studiesList.append(emptyMsg);
+    }
+  } else if (existingEmptyMsg) {
+    existingEmptyMsg.remove();
+  }
+}
+
 // Create and append a single study card to the DOM
 function renderStudyCard(study) {
   const card = document.createElement("article");
@@ -58,6 +75,8 @@ function renderStudyCard(study) {
       saveStudies();
       // 3. Remove from the DOM
       card.remove();
+      // 4. Show empty state message if no studies remain
+        checkEmptyStudies();
     });
 
     card.append(title, period, description, deleteBtn);
@@ -87,6 +106,8 @@ studiesForm.addEventListener("submit", (event) => {
 
   allStudies.push(newStudy);
   saveStudies();
+  // Remove empty state message before rendering the new card
+  checkEmptyStudies();
   renderStudyCard(newStudy);
 
   // Clear form fields after adding
@@ -95,4 +116,5 @@ studiesForm.addEventListener("submit", (event) => {
 
 // Initialize section on page load
 loadStudies();
+checkEmptyStudies();
 allStudies.forEach((study) => renderStudyCard(study));
