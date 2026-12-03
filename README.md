@@ -92,7 +92,7 @@ To display the repositories of another GitHub account, change the `GITHUB_USERNA
 
 > **Note:** The GitHub API is used without authentication, so it is limited to about 60 requests per hour per IP address. If the limit is exceeded, the error message is displayed in the page until the limit resets.
 
-### 4. `studies.js`
+### 5. `studies.js`
 
 Manages the *Studies & Experience* mini-CMS, dynamic card rendering, and client-side persistence:
 
@@ -100,6 +100,7 @@ Manages the *Studies & Experience* mini-CMS, dynamic card rendering, and client-
 - **Local Storage Persistence (`saveStudies` / `loadStudies`):** Serializes `allStudies` with `JSON.stringify()` under the `portfolio_studies` key on every change. On page load, retrieves and parses stored data with `JSON.parse()` wrapped in a `try...catch` block to safely fall back to an empty array if stored JSON is corrupted.
 - **Dynamic Card Rendering (`renderStudyCard`):** Builds semantic `<article class="card">` elements using `document.createElement()` and populates all user-supplied fields (`institution`, `period`, `description`) exclusively via `.textContent` to prevent XSS injection.
 - **Item Deletion (Bonus):** Attaches a click listener to each card's `.delete-btn` button that filters the entry out of `allStudies` by its unique `id`, updates `localStorage`, and removes the `<article>` element from the DOM with `card.remove()`.
+- **Empty State Handling (`checkEmptyStudies`):** Dynamically displays an informative `.empty-state` message when no study entries exist (on initial load or after deleting the last card) and removes it once a new entry is added, using only `createElement()` and `.textContent` to prevent XSS.
 
 ## Best Practices & Principles Applied
 
