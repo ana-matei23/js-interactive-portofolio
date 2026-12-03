@@ -51,11 +51,13 @@ function hideProjectsError() {
 //runs once when the page loads: gets the data, then builds the UI
 async function initProjects() {
   try {
+    projectsContainer.textContent = "Loading projects..."; //shown until the API answers
     allProjects = await fetchProjects(); //get the data from the API
     hideProjectsError(); //clear any old error
     populateLanguageFilter(allProjects); //fill the language dropdown once
     updateProjects(); //display the cards
   } catch (error) {
+    projectsContainer.textContent = ""; //remove the loading text on failure
     // Covers both a wrong username/API problem thrown above
     // and network failures, fetch itself fails
     showProjectsError("Could not load projects. Check the username or try again later.");
@@ -78,15 +80,32 @@ function createProjectCard(project) {
   const description = document.createElement("p");
   description.textContent = project.description || "No description provided.";
 
-//stars line: text + Bootstrap star icon + number, e.g. "Stars ☆: 3"
+  //stars line: text + Bootstrap star icon + number, e.g. "Stars ☆: 3"
   const stars = document.createElement("p");
   const starIcon = document.createElement("i");
   starIcon.classList.add("bi", "bi-star-fill", "star-icon"); //Bootstrap classes + our own class for styling
   starIcon.setAttribute("aria-hidden", "true"); //decorative icon, screen readers ignore it
   stars.append("Stars ", starIcon, `: ${project.stargazers_count}`);
 
-  //put the three elements inside the card and give the card back
-  card.append(title, description, stars);
+  //details line: main language and creation date, e.g. "JavaScript • Created: Dec 2026"
+  const details = document.createElement("p");
+  details.classList.add("project-details");
+  const formattedDate = new Date(project.created_at).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+  });
+  const languageText = project.language || "No language detected"; //language can be null
+  details.textContent = `${languageText} • Created: ${formattedDate}`;
+
+  //direct link to the repository, opens in a new tab
+  const repoLink = document.createElement("a");
+  repoLink.href = project.html_url;
+  repoLink.target = "_blank";
+  repoLink.rel = "noopener noreferrer"; //security: the new tab cannot access this page
+  repoLink.textContent = "View on GitHub →";
+
+  //put all the elements inside the card and give the card back
+  card.append(title, description, stars, details, repoLink);
   return card;
 }
 
