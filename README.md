@@ -4,7 +4,7 @@ An interactive **Single-Page Application (SPA)** portfolio built with **HTML5**,
 
 ## Overview & Key Features
 
-* **Single-Page Navigation:** Seamless client-side switching between the *Projects* and *Studies & Experience* sections without reloading the page, including dynamic browser tab titles and automatic smooth scrolling to the top.
+* **Single-Page Navigation & Hash Routing:** Seamless client-side switching between the *Projects* and *Studies & Experience* sections without reloading the page. Uses URL hash routing (`#projects`, `#studies`) to persist the active view on page reload (F5) and support browser Back/Forward navigation, alongside dynamic browser tab titles and automatic smooth scrolling to the top.
 * **Prepared UI Scaffolding:** Complete semantic markup for project filtering controls, an error feedback container, a validated studies submission form, and shared responsive card grids ready for dynamic content injection.
 * **Responsive & Accessible Interface:** Built with a sticky navigation bar, a sticky footer layout, a scroll-triggered *Back to Top* button, visible keyboard focus states, and screen-reader support.
 * **Dynamic Footer Enhancement:** Automatically updates the copyright year via JavaScript while preserving a static HTML fallback.
@@ -56,7 +56,7 @@ Centralizes the visual identity, layout behavior, and responsive styling:
 
 Handles global UI behavior and SPA navigation state:
 
-* **SPA Section Switching (`showSection`):** Toggles the `.hidden` class between `#projects-section` and `#studies-section`, keeps the visual `.active` class and `aria-current="page"` synchronized on the active navigation button, updates `document.title`, and smoothly scrolls back to the top.
+* **SPA Section Switching & Hash Routing (`showSection`, `applyRoute`):** Synchronizes the active view with the URL hash (`window.location.hash`). Handles initial page loading and browser history changes (`hashchange`) so the user's active tab is preserved across page refreshes. Toggles the `.hidden` class, keeps the visual `.active` styling and `aria-current="page"` synchronized on navigation buttons, updates `document.title`, and smoothly scrolls to the top.
 * **Back-to-Top Button:** Listens to window scroll events to show or hide `#back-to-top` dynamically and smoothly returns the user to the top on click.
 * **Dynamic Copyright Year:** Updates `#current-year` in the footer with the current year via `new Date().getFullYear()`.
 
