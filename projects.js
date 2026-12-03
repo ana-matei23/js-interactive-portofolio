@@ -3,7 +3,7 @@
 //constants and DOM references 
 //the github account whose public repositories are displayed
 const GITHUB_USERNAME = "ana-matei23";
-//wlements from index.html that this file reads from or writes to
+//elements from index.html that this file reads from or writes to
 const projectsContainer = document.getElementById("projects-container");//grid where the cards go
 const projectsError = document.getElementById("projects-error");//paragraph for error messages
 const searchInput = document.getElementById("search-input");//text input search by name
@@ -16,7 +16,7 @@ let allProjects = [];
 
 //fetching data
 
-//ftches the repos list and throws if the request failed
+//fetches the repos list and throws if the request failed
 async function fetchProjects() {
 //await- pauses this function until the server answers
   const response = await fetch(
@@ -78,8 +78,12 @@ function createProjectCard(project) {
   const description = document.createElement("p");
   description.textContent = project.description || "No description provided.";
 
+//stars line: text + Bootstrap star icon + number, e.g. "Stars ☆: 3"
   const stars = document.createElement("p");
-  stars.textContent = `Stars: ${project.stargazers_count}`;
+  const starIcon = document.createElement("i");
+  starIcon.classList.add("bi", "bi-star-fill", "star-icon"); //Bootstrap classes + our own class for styling
+  starIcon.setAttribute("aria-hidden", "true"); //decorative icon, screen readers ignore it
+  stars.append("Stars ", starIcon, `: ${project.stargazers_count}`);
 
   //put the three elements inside the card and give the card back
   card.append(title, description, stars);
