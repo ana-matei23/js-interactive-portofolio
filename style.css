@@ -457,3 +457,7 @@ down > 10% of the viewport */
 .star-icon {
   color: #f5b301;
 }
+.project-details {
+  font-size: 0.85rem;
+  color: #64748b;
+}
