@@ -453,3 +453,7 @@ down > 10% of the viewport */
 .hidden {
   display: none;
 }
+/* Yellow star icon on project cards */
+.star-icon {
+  color: #f5b301;
+}
